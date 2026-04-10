@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gabriel Lopes Carvalho — Data Scientist</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #18181f;
+    --border: rgba(255,255,255,0.07);
+    --accent: #7DF0B2;
+    --accent2: #5B8DEF;
+    --accent3: #F06292;
+    --text: #F0EEE8;
+    --muted: #6B6B7A;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* noise overlay */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 48px;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 18px; font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-size: 13px; font-weight: 400; letter-spacing: 0.05em;
+    color: var(--muted); text-decoration: none; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* ---- HERO ---- */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 48px 80px;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 40%, rgba(123,240,178,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 20% 70%, rgba(91,141,239,0.06) 0%, transparent 50%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 800px; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-mono); font-size: 12px; font-weight: 400;
+    color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase;
+    border: 1px solid rgba(125,240,178,0.25);
+    padding: 6px 14px; border-radius: 20px;
+    margin-bottom: 32px;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s ease infinite; }
+  @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(52px, 8vw, 96px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  h1 em { font-style: normal; color: var(--accent); }
+  .hero-sub {
+    font-size: 18px; font-weight: 300; color: rgba(240,238,232,0.65);
+    max-width: 520px; line-height: 1.6;
+    margin-bottom: 48px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-ctas {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .btn-primary {
+    font-family: var(--font-display); font-size: 14px; font-weight: 700;
+    letter-spacing: 0.02em;
+    background: var(--accent); color: #0a0a0f;
+    border: none; padding: 14px 28px; border-radius: 6px;
+    cursor: pointer; text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(125,240,178,0.3); }
+  .btn-ghost {
+    font-family: var(--font-display); font-size: 14px; font-weight: 700;
+    letter-spacing: 0.02em;
+    background: transparent; color: var(--text);
+    border: 1px solid var(--border); padding: 14px 28px; border-radius: 6px;
+    cursor: pointer; text-decoration: none;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.3); transform: translateY(-2px); }
+
+  .hero-scroll {
+    position: absolute; bottom: 40px; left: 48px; z-index: 1;
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    animation: fadeUp 1s 0.5s ease both;
+  }
+  .scroll-line { width: 40px; height: 1px; background: var(--muted); }
+
+  /* ---- SECTIONS ---- */
+  section { padding: 100px 48px; position: relative; z-index: 1; }
+  .section-label {
+    font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+    color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  h2 {
+    font-family: var(--font-display); font-size: clamp(32px, 5vw, 52px);
+    font-weight: 800; letter-spacing: -0.03em; line-height: 1.05;
+    margin-bottom: 20px;
+  }
+  .section-divider {
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border) 20%, var(--border) 80%, transparent);
+  }
+
+  /* ---- ABOUT ---- */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 60px; align-items: start;
+  }
+  .about-text p { color: rgba(240,238,232,0.7); margin-bottom: 20px; font-weight: 300; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border); border-radius: 12px; padding: 20px;
+  }
+  .stat-num {
+    font-family: var(--font-display); font-size: 36px; font-weight: 800;
+    letter-spacing: -0.03em; color: var(--accent);
+  }
+  .stat-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+  /* skills */
+  .skills-block { }
+  .skills-title {
+    font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+    letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 14px;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .tag {
+    font-family: var(--font-mono); font-size: 12px;
+    padding: 5px 12px; border-radius: 4px;
+    border: 1px solid var(--border);
+    color: var(--text); background: var(--surface);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .tag:hover { border-color: rgba(125,240,178,0.4); color: var(--accent); }
+  .tag.accent { border-color: rgba(125,240,178,0.3); color: var(--accent); background: rgba(125,240,178,0.06); }
+  .tag.blue { border-color: rgba(91,141,239,0.3); color: var(--accent2); background: rgba(91,141,239,0.06); }
+  .tag.pink { border-color: rgba(240,98,146,0.3); color: var(--accent3); background: rgba(240,98,146,0.06); }
+
+  /* ---- PROJECTS ---- */
+  #projects { background: var(--surface); }
+  .projects-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; }
+  .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+  .project-card {
+    background: var(--bg);
+    border: 1px solid var(--border); border-radius: 16px; padding: 28px;
+    display: flex; flex-direction: column;
+    transition: border-color 0.3s, transform 0.3s;
+    text-decoration: none; color: inherit;
+    position: relative; overflow: hidden;
+  }
+  .project-card::before {
+    content: ''; position: absolute; inset: 0; border-radius: 16px;
+    background: radial-gradient(circle at top left, rgba(125,240,178,0.04), transparent 60%);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .project-card:hover { border-color: rgba(125,240,178,0.3); transform: translateY(-4px); }
+  .project-card:hover::before { opacity: 1; }
+
+  .project-card.featured { grid-column: span 2; border-color: rgba(125,240,178,0.2); }
+  .project-card.featured::before { opacity: 0.5; }
+
+  .project-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+  .project-icon {
+    width: 42px; height: 42px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .project-arrow {
+    font-size: 20px; color: var(--muted); transition: color 0.2s, transform 0.2s;
+  }
+  .project-card:hover .project-arrow { color: var(--accent); transform: translate(3px,-3px); }
+  .project-name {
+    font-family: var(--font-display); font-size: 18px; font-weight: 700;
+    letter-spacing: -0.02em; margin-bottom: 8px;
+  }
+  .project-desc { font-size: 14px; color: rgba(240,238,232,0.55); line-height: 1.6; flex: 1; font-weight: 300; }
+  .project-footer { display: flex; align-items: center; gap: 12px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .project-lang {
+    display: flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+  }
+  .lang-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .dot-py { background: #3776AB; }
+  .dot-nb { background: #F37626; }
+  .dot-java { background: #ED8B00; }
+  .stars {
+    font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+    display: flex; align-items: center; gap: 4px; margin-left: auto;
+  }
+
+  /* ---- CONTACT ---- */
+  .contact-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 60px;
+  }
+  .contact-text p { color: rgba(240,238,232,0.6); font-weight: 300; margin-bottom: 24px; }
+  .social-links { display: flex; flex-direction: column; gap: 12px; }
+  .social-link {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 18px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; text-decoration: none; color: var(--text);
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .social-link:hover { border-color: rgba(125,240,178,0.35); transform: translateX(4px); }
+  .social-link-icon {
+    width: 34px; height: 34px; border-radius: 8px;
+    background: var(--surface2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .social-link-info { flex: 1; }
+  .social-link-name { font-family: var(--font-display); font-size: 14px; font-weight: 700; letter-spacing: -0.01em; }
+  .social-link-handle { font-family: var(--font-mono); font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .social-link-arrow { color: var(--muted); font-size: 14px; transition: color 0.2s; }
+  .social-link:hover .social-link-arrow { color: var(--accent); }
+
+  /* contact form area */
+  .contact-cta-box {
+    background: var(--surface);
+    border: 1px solid var(--border); border-radius: 20px; padding: 40px;
+    position: relative; overflow: hidden;
+  }
+  .contact-cta-box::before {
+    content: '';
+    position: absolute; top: -60px; right: -60px;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(125,240,178,0.08), transparent 70%);
+  }
+  .contact-cta-box h3 {
+    font-family: var(--font-display); font-size: 28px; font-weight: 800;
+    letter-spacing: -0.03em; margin-bottom: 12px;
+  }
+  .contact-cta-box p { font-size: 14px; color: rgba(240,238,232,0.6); margin-bottom: 28px; font-weight: 300; }
+  .email-display {
+    font-family: var(--font-mono); font-size: 13px;
+    color: var(--accent); letter-spacing: 0.02em;
+    padding: 12px 16px; background: rgba(125,240,178,0.07);
+    border: 1px solid rgba(125,240,178,0.2); border-radius: 8px;
+    display: block; margin-bottom: 20px;
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    position: relative; z-index: 1;
+  }
+  .footer-text { font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: 0.05em; }
+  .footer-badge {
+    font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .footer-badge span { color: var(--accent); }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 900px) {
+    nav { padding: 18px 24px; }
+    .nav-links { display: none; }
+    .hero, section { padding-left: 24px; padding-right: 24px; }
+    .hero-scroll { left: 24px; }
+    .about-grid, .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: span 1; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+    .projects-header { flex-direction: column; gap: 16px; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#"><span>G.</span>Carvalho</a>
+  <ul class="nav-links">
+    <li><a href="#about">Sobre</a></li>
+    <li><a href="#projects">Projetos</a></li>
+    <li><a href="#contact">Contato</a></li>
+    <li><a href="https://github.com/GabriellCarvalho" target="_blank">GitHub ↗</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Disponível para oportunidades</div>
+    <h1>Gabriel<br>Lopes <em>Carvalho</em></h1>
+    <p class="hero-sub">Computer Scientist com foco em Data Science, Machine Learning e NLP. Transformando dados em decisões.</p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">Ver projetos</a>
+      <a href="https://www.linkedin.com/in/gabriel-lopes-carvalho-28b714193/" target="_blank" class="btn-ghost">LinkedIn ↗</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    scroll
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">// 01 — sobre mim</div>
+  <h2>Cientista de Dados<br>& Entusiasta de ML</h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>Sou graduando em Ciência da Computação com forte interesse em Data Science e Machine Learning. Gosto de resolver problemas complexos usando dados — desde a análise exploratória até a implementação de modelos preditivos e sistemas de NLP.</p>
+      <p>Tenho experiência com projetos que vão de classificação de fake news com BERT a análise de churn de clientes, passando por algoritmos de mineração de dados e competições Kaggle.</p>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-num">35+</div>
+          <div class="stat-label">Repositórios públicos</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">3★</div>
+          <div class="stat-label">Stars recebidas</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">ML</div>
+          <div class="stat-label">Especialidade principal</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">NLP</div>
+          <div class="stat-label">Área de destaque</div>
+        </div>
+      </div>
+    </div>
+    <div class="skills-block reveal">
+      <div class="skills-title">Linguagens & Ferramentas</div>
+      <div class="skill-tags">
+        <span class="tag accent">Python</span>
+        <span class="tag accent">Jupyter Notebook</span>
+        <span class="tag blue">Java</span>
+        <span class="tag">Pandas</span>
+        <span class="tag">NumPy</span>
+        <span class="tag">Scikit-learn</span>
+      </div>
+      <div class="skills-title">Machine Learning & IA</div>
+      <div class="skill-tags">
+        <span class="tag accent">Machine Learning</span>
+        <span class="tag pink">NLP</span>
+        <span class="tag pink">BERT</span>
+        <span class="tag">Data Mining</span>
+        <span class="tag">Regressão</span>
+        <span class="tag">Classificação</span>
+      </div>
+      <div class="skills-title">Plataformas</div>
+      <div class="skill-tags">
+        <span class="tag blue">Kaggle</span>
+        <span class="tag">Data Science</span>
+        <span class="tag">GitHub</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="projects-header reveal">
+    <div>
+      <div class="section-label">// 02 — projetos</div>
+      <h2>Trabalhos em destaque</h2>
+    </div>
+    <a href="https://github.com/GabriellCarvalho?tab=repositories" target="_blank" class="btn-ghost">Ver todos ↗</a>
+  </div>
+  <div class="projects-grid">
+
+    <a href="https://github.com/GabriellCarvalho/Classificador_fake_news_BERT" target="_blank" class="project-card featured reveal">
+      <div class="project-top">
+        <div class="project-icon">🧠</div>
+        <div class="project-arrow">↗</div>
+      </div>
+      <div class="project-name">Classificador Fake News BERT</div>
+      <div class="project-desc">Projeto de NLP para classificação de notícias falsas utilizando o modelo BERT (Bidirectional Encoder Representations from Transformers). Aplicação de transfer learning em tarefas de processamento de linguagem natural em português.</div>
+      <div class="project-footer">
+        <div class="project-lang"><div class="lang-dot dot-nb"></div>Jupyter Notebook</div>
+        <div class="stars">★ 1</div>
+      </div>
+    </a>
+
+    <a href="https://github.com/GabriellCarvalho/Telco-Customer-Churn" target="_blank" class="project-card reveal">
+      <div class="project-top">
+        <div class="project-icon">📉</div>
+        <div class="project-arrow">↗</div>
+      </div>
+      <div class="project-name">Telco Customer Churn</div>
+      <div class="project-desc">Análise e modelagem preditiva de churn de clientes em empresa de telecomunicações. Identificação de padrões de cancelamento e construção de modelo de classificação.</div>
+      <div class="project-footer">
+        <div class="project-lang"><div class="lang-dot dot-nb"></div>Jupyter Notebook</div>
+      </div>
+    </a>
+
+    <a href="https://github.com/GabriellCarvalho/Used-Car-Prices" target="_blank" class="project-card reveal">
+      <div class="project-top">
+        <div class="project-icon">🚗</div>
+        <div class="project-arrow">↗</div>
+      </div>
+      <div class="project-name">Used Car Prices — Kaggle</div>
+      <div class="project-desc">Projeto de regressão desenvolvido para a competição Kaggle "Regression of Used Car Prices". Predição de preços de veículos usados com feature engineering e modelos avançados.</div>
+      <div class="project-footer">
+        <div class="project-lang"><div class="lang-dot dot-nb"></div>Jupyter Notebook</div>
+      </div>
+    </a>
+
+    <a href="https://github.com/GabriellCarvalho/market_apriori" target="_blank" class="project-card reveal">
+      <div class="project-top">
+        <div class="project-icon">🛒</div>
+        <div class="project-arrow">↗</div>
+      </div>
+      <div class="project-name">Market Apriori</div>
+      <div class="project-desc">Mineração de regras de associação com o algoritmo Apriori aplicado a dados de cesta de compras (market basket analysis). Descoberta de padrões de compras frequentes.</div>
+      <div class="project-footer">
+        <div class="project-lang"><div class="lang-dot dot-nb"></div>Jupyter Notebook</div>
+      </div>
+    </a>
+
+    <a href="https://github.com/GabriellCarvalho/Simplex_PY" target="_blank" class="project-card reveal">
+      <div class="project-top">
+        <div class="project-icon">📐</div>
+        <div class="project-arrow">↗</div>
+      </div>
+      <div class="project-name">Simplex PY</div>
+      <div class="project-desc">Implementação do método Simplex em Python para resolução de problemas de programação linear. Algoritmo clássico de otimização com visualização de resultados.</div>
+      <div class="project-footer">
+        <div class="project-lang"><div class="lang-dot dot-py"></div>Python</div>
+      </div>
+    </a>
+
+    <a href="https://github.com/GabriellCarvalho/Sistema-de-Locacao-de-Impressoras" target="_blank" class="project-card reveal">
+      <div class="project-top">
+        <div class="project-icon">🖨️</div>
+        <div class="project-arrow">↗</div>
+      </div>
+      <div class="project-name">Sistema de Locação de Impressoras</div>
+      <div class="project-desc">Sistema desenvolvido em Java como trabalho prático de Laboratório de Programação de Sistemas. Gerenciamento de locação com orientação a objetos.</div>
+      <div class="project-footer">
+        <div class="project-lang"><div class="lang-dot dot-java"></div>Java</div>
+        <div class="stars">★ 2</div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">// 03 — contato</div>
+  <h2>Vamos conversar?</h2>
+  <div class="contact-inner">
+    <div class="contact-text reveal">
+      <p>Estou aberto a oportunidades de estágio, projetos freelance e colaborações em Data Science, Machine Learning ou desenvolvimento. Se tiver um projeto interessante ou quiser trocar ideias, entre em contato!</p>
+      <div class="social-links">
+        <a href="https://www.linkedin.com/in/gabriel-lopes-carvalho-28b714193/" target="_blank" class="social-link">
+          <div class="social-link-icon">💼</div>
+          <div class="social-link-info">
+            <div class="social-link-name">LinkedIn</div>
+            <div class="social-link-handle">gabriel-lopes-carvalho</div>
+          </div>
+          <div class="social-link-arrow">→</div>
+        </a>
+        <a href="https://github.com/GabriellCarvalho" target="_blank" class="social-link">
+          <div class="social-link-icon">⌥</div>
+          <div class="social-link-info">
+            <div class="social-link-name">GitHub</div>
+            <div class="social-link-handle">@GabriellCarvalho</div>
+          </div>
+          <div class="social-link-arrow">→</div>
+        </a>
+        <a href="https://instagram.com/gabriel___lc" target="_blank" class="social-link">
+          <div class="social-link-icon">📸</div>
+          <div class="social-link-info">
+            <div class="social-link-name">Instagram</div>
+            <div class="social-link-handle">@gabriel___lc</div>
+          </div>
+          <div class="social-link-arrow">→</div>
+        </a>
+        <a href="https://linktr.ee/Gabriel_lCarvalho" target="_blank" class="social-link">
+          <div class="social-link-icon">🌿</div>
+          <div class="social-link-info">
+            <div class="social-link-name">Linktree</div>
+            <div class="social-link-handle">Gabriel_lCarvalho</div>
+          </div>
+          <div class="social-link-arrow">→</div>
+        </a>
+      </div>
+    </div>
+    <div class="contact-cta-box reveal">
+      <h3>Pronto para colaborar</h3>
+      <p>Se você tem um projeto de dados, uma vaga ou apenas quer bater um papo sobre Machine Learning — manda uma mensagem!</p>
+      <a href="https://www.linkedin.com/in/gabriel-lopes-carvalho-28b714193/" target="_blank" class="btn-primary" style="display:inline-block; margin-top:8px;">Enviar mensagem ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-text">© 2026 Gabriel Lopes Carvalho — Computer Scientist</div>
+  <div class="footer-badge">Feito com <span>♥</span> e Python</div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if(e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
